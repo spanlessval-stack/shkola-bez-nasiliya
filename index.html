@@ -9,7 +9,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{background:#102534;margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
 body{font:700 var(--type)/1.22 Rubik,Arial,sans-serif;color:white;user-select:none;isolation:isolate}
-button{color:inherit;font:inherit;cursor:pointer;border:none;background:none;display:inline-flex;align-items:center;justify-content:center;gap:.55em;padding:0;touch-action:manipulation;transition:scale .16s,background-color .2s,box-shadow .16s}
+button{color:inherit;font:inherit;border:none;background:none;display:inline-flex;align-items:center;justify-content:center;gap:.55em;padding:0;touch-action:manipulation;transition:scale .16s,background-color .2s,box-shadow .16s}
 button:hover{scale:1.034}button:active{scale:.97}button:focus-visible{outline:4px solid white;outline-offset:5px}
 button svg,.progress svg,.kicker svg{width:1.14em;height:1.14em;stroke:currentColor;stroke-width:1.95;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
 h1,h2,h3,p{margin:0;text-wrap:balance}h1,h2,h3{letter-spacing:-.037em;line-height:1.06}
@@ -45,7 +45,7 @@ nav,#left{display:flex;align-items:center;gap:clamp(7px,1.3vmin,18px)}
 .walkui .sub,.walkui .primary{pointer-events:auto}
 .walkui .primary{font-size:clamp(18px,2.75vmin,34px);padding:.69em 1.21em}
 .walkui .walktext{position:absolute;top:calc(var(--tool) + 2.45 * var(--gap));text-shadow:0 1px 5px #0b202bb3;font-size:clamp(17px,2.64vmin,39px);width:max-content;max-width:89%;text-align:center;background:#112c3cd9;border-radius:1.6em;padding:.5em 1.12em}
-#approach{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;pointer-events:auto;display:flex;align-items:flex-end;padding-bottom:4vh}
+#approach{position:absolute;inset:0;width:100%;height:100%;pointer-events:auto;display:flex;align-items:flex-end;padding-bottom:4vh}
 #approach:hover,#approach:active{scale:none}
 #approach .primary{pointer-events:none}#approach:hover .primary{background:#ffe783;scale:1.04}
 .fog{background:#0e2331a8;backdrop-filter:blur(18px);z-index:-2}
@@ -152,7 +152,7 @@ nav,#left{display:flex;align-items:center;gap:clamp(7px,1.3vmin,18px)}
 @keyframes glint{0%{opacity:0;transform:translateY(70%) scale(.1)}40%{opacity:1;transform:scale(1.14)}100%{opacity:0;transform:translateY(-90%) scale(.25)}}
 #screen[data-stage="reward"] .kicker{color:#fff;font-size:clamp(18px,3.2vmin,44px)}
 #screen[data-stage="reward"] .kicker svg{width:1.65em;height:1.65em;fill:none;stroke:none}
-#screen[data-stage="reward"] .next:disabled{opacity:.55;cursor:default}
+#screen[data-stage="reward"] .next:disabled{opacity:.55;cursor:inherit}
 #screen[data-stage="end"] .caption strong{display:block;color:var(--gold);margin-bottom:.22em}
 #bar .progress b:before{display:none}
 #bar .progress b{display:inline}
@@ -189,7 +189,7 @@ nav,#left{display:flex;align-items:center;gap:clamp(7px,1.3vmin,18px)}
 }
 @media(prefers-reduced-motion:reduce){.gem.won,#vial.hit #glass,#vial.hit:before,#vial.hit:after{animation:none!important}#vial.hit:before,#vial.hit:after{display:none}}
 
-#guide details{margin-top:1em;font-size:.92em}#guide summary{cursor:pointer;color:#16617b}#guide details p{margin:.35em 0 1em}
+#guide details{margin-top:1em;font-size:.92em}#guide summary{color:#16617b}#guide details p{margin:.35em 0 1em}
 
 :root{--credit-height:calc(clamp(23px,4vh,42px) + env(safe-area-inset-bottom,0px))}
 #screen{bottom:var(--credit-height);height:auto}
@@ -201,27 +201,29 @@ body:has(#black:not([hidden])) #school-credit{visibility:hidden}
  #screen.choices:has(.notice) .pick{width:36vh}
  #screen.activity>.portrait{max-height:62vh}
 }
+
+html,body,button,summary,#guide::backdrop{cursor:none}
+html.aiming,html.aiming body,html.aiming #guide::backdrop{
+ cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Ccircle cx='7' cy='7' r='5' fill='white' stroke='%23132e42' stroke-width='2'/%3E%3C/svg%3E") 7 7,crosshair
+}
+html.aiming button:enabled,html.aiming summary{cursor:pointer}
+html.aiming #black{cursor:none}
 </style></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute"><defs>
 <linearGradient id="red" x1="0" y1="0" x2=".15" y2="1"><stop stop-color="#ff797c"/><stop offset="1" stop-color="#f52e55"/></linearGradient>
 <symbol id="love" viewBox="0 0 64 60"><path fill="#cb234b" d="M32 58C26 56 2 38 2 21C2 4 22 0 32 14C42 0 62 4 62 21C62 38 38 56 32 58Z"/><path fill="url(#red)" d="M32 54C25 51 2 35 2 18C2 2 21-4 32 10C43-4 62 2 62 18C62 35 39 51 32 54Z"/><path d="M10 19Q11 10 19 10" stroke="#ffb5b1" stroke-width="5" stroke-linecap="round" fill="none"/></symbol>
 <symbol id="spark" viewBox="0 0 54 62"><path d="M27 3Q31 3 33 16Q35 24 48 27Q55 31 48 35Q35 38 33 46Q31 59 27 59Q23 59 21 46Q19 38 6 35Q-1 31 6 27Q19 24 21 16Q23 3 27 3Z" fill="#ffcf32" stroke="#fff9e0" stroke-width="4" stroke-linejoin="round"/></symbol>
-<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z" fill="currentColor"/><path d="M16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
-<symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z" fill="currentColor"/><path d="m16 9 6 6m0-6-6 6"/></symbol>
 <symbol id="dark" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="3"/><path d="M9 21h6m-3-3v3"/><path d="M12 7a4 4 0 0 0 4 5 4 4 0 1 1-4-5" fill="currentColor" stroke-width="1"/></symbol>
 <symbol id="full" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
 <symbol id="small" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4M9 20v-5H4m16 0h-5v5"/></symbol>
 <symbol id="home" viewBox="0 0 24 24"><path d="m2 11 10-8 10 8M5 9v11h5v-6h4v6h5V9"/></symbol>
-<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M5 4Q5 1 8 2.5L21 10Q24 12 21 14L8 21.5Q5 23 5 20Z"/></symbol>
 <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
 <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
 <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 6 6 10-12" stroke-width="3.5"/></symbol>
 <symbol id="replay" viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/></symbol>
 <symbol id="steps" viewBox="0 0 32 32"><g fill="currentColor" stroke="none"><path d="M5 18C4 15 1 11 3 6c1-3 5-4 7-1 2 3 2 7 2 11Zm1 2 6-2 1 3c1 4-5 5-6 2Z" transform="rotate(10 8 14)"/><path d="M19 22c-1-5-1-10 2-13 3-3 7-1 8 3 1 4-2 8-3 11Zm0 2 6 1-1 3c-1 4-7 2-6-1Z" transform="rotate(-8 23 19)"/></g></symbol>
-<symbol id="listen" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z" fill="currentColor"/><path d="M16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
 <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C9 19 2 14 2 8a5.4 5.4 0 0 1 10-2.5A5.4 5.4 0 0 1 22 8c0 6-7 11-10 13Z"/></symbol>
-<symbol id="back" viewBox="0 0 24 24"><path d="M18 5 5 12l13 7"/></symbol>
 <symbol id="hand" viewBox="0 0 24 24"><path d="M5.5 12V6a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-8a1.5 1.5 0 0 1 3 0v8-6a1.5 1.5 0 0 1 3 0v9l2-3a1.6 1.6 0 0 1 3 1.2L19 19q-2 3-6 3H12q-6 0-6.5-6Z"/></symbol>
 </defs></svg>
 <div id="set"><canvas id="walk" aria-label="Школьный коридор. Вид от первого лица"></canvas></div>
@@ -271,16 +273,15 @@ body:has(#black:not([hidden])) #school-credit{visibility:hidden}
 </aside>
 <div id="flight" hidden aria-hidden="true"><svg viewBox="0 0 64 60"><path fill="#cb234b" d="M32 58C26 56 2 38 2 21C2 4 22 0 32 14C42 0 62 4 62 21C62 38 38 56 32 58Z"/><path fill="url(#red)" d="M32 54C25 51 2 35 2 18C2 2 21-4 32 10C43-4 62 2 62 18C62 35 39 51 32 54Z"/><path d="M10 19Q11 10 19 10" stroke="#ffb5b1" stroke-width="5" stroke-linecap="round" fill="none"/></svg></div>
 
-<header id="bar"><div id="left"></div><nav><button id="audio"></button><button id="darken"></button><button id="expand"></button></nav></header>
+<header id="bar"><div id="left"></div><nav><button id="darken"></button><button id="expand"></button></nav></header>
 <dialog id="guide">
 <button id="close" class="round" aria-label="Закрыть"><svg><use href="#cross"/></svg></button>
 <h2>Как играть</h2>
-<p>Мы идём по школе и замечаем, кому нужна помощь. Нажми на ребят или на дверь. Послушай историю и выбери картинку.</p>
-<p>Выбери, как помочь, и нажми «Получить сердечко». Собери в колбу все пять сердечек!</p>
+<p>Мы идём по школе и замечаем, кому нужна помощь. Нажми на ребят или на дверь. Рассмотри картинку и выбери, как помочь.</p>
+<p>После доброго дела нажми «Получить сердечко». Собери в колбу все пять сердечек!</p>
 <p>Обниматься можно, только если оба этого хотят.</p>
 <h3>Что такое буллинг?</h3>
 <p>Это когда кого-то специально обижают снова и снова, а ему трудно защититься. Если тебя обижают, ты не виноват. Расскажи взрослому, которому доверяешь. Если он не помог, скажи другому.</p>
-<button class="sub" id="hearGuide">Послушать</button>
 <p class="tip">Для паузы нажмите на значок монитора или клавишу B. Нажмите на экран, чтобы вернуться.</p>
 <details class="tip"><summary>Учителю · задания по желанию</summary><ol><li><b>Спроси разрешения</b><p>Спроси у соседа по парте: «Можно тебя обнять?» Подожди ответа. Если вы оба согласны, обнимитесь. Можно просто посидеть рядом.</p></li><li><b>Поделись ручкой</b><p>Протяни соседу запасную ручку. Скажи: «Возьми, пожалуйста». Сосед может ответить «Спасибо» или кивнуть. Поменяйтесь ролями.</p></li><li><b>Соберите вместе</b><p>Положите на парту три карандаша. Спроси: «Тебе помочь?» Если сосед согласен, вместе сложите карандаши в пенал.</p></li><li><b>Один рисунок на двоих</b><p>Спроси: «Порисуем вместе?» На одном листе нарисуйте солнце. Один рисует круг, другой добавляет лучи. Скажи, что тебе понравилось.</p></li><li><b>Позовите на помощь</b><p>Вместе обратитесь к учителю: «Помогите, пожалуйста! В раздевалке у Саши отняли рюкзак». Можно подойти и показать, где нужна помощь.</p></li></ol></details>
 </dialog>
@@ -371,7 +372,7 @@ const stories=[
  {name:'draw',place:'На рисовании',lead:'В классе слышен смех.',text:'Над рисунком Миши снова смеются. Он расстроился и отложил карандаш.',ask:'Как поддержать Мишу?',a:'Раскрасить вместе',b:'Забрать рисунок',hint:'Рисунок принадлежит Мише. Спроси, хочет ли он рисовать вместе.',title:'«Мне нравится твой дом!»',reply:'«Хочешь, раскрасим вместе?» Миша согласился. О насмешках ребята рассказали учительнице.'},
  {name:'adult',place:'В раздевалке',lead:'У шкафчиков кто-то просит вернуть рюкзак.',text:'Ребята опять отняли у Саши рюкзак и не отдают. Саша не может справиться один.',ask:'Как помочь безопасно?',a:'Позвать учителя',b:'Никому не говорить',hint:'Молчание не остановит обидчиков. Не вступай в драку. Кого можно позвать прямо сейчас?',title:'«Помогите, пожалуйста!»',reply:'Учительница остановила ребят и вернула Саше рюкзак. Рассказывать о травле взрослому — это помощь.'}
 ]
-let state='home',i=0,soundOn=true,words='',ticket=0,modeBeforeHome='',saved=0,soundCtx=null,stepNo=0,pausedAt=0,elapsed=0,stamp=0,sitting=false
+let state='home',i=0,ticket=0,modeBeforeHome='',saved=0,elapsed=0,stamp=0,sitting=false
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
 const vial=$('#vial'),glass=$('#glass'),flight=$('#flight'),liquid=$('#liquid')
 const earned=new Set()
@@ -414,9 +415,7 @@ function reward(first,origin){
  if(ticket!==seq)return
  flight.hidden=true;trip=null
  drawVial(n,first);btn.disabled=false
- if(first)tone(last)
  }
- narrate((first?'Вы получили сердечко! ':'')+title+' '+result)
  if(!first||reduce||!flight.animate){land();return}
  drawVial(n-1)
  btn.disabled=true;flight.hidden=false
@@ -434,43 +433,18 @@ function reward(first,origin){
  }catch{land()}
 }
 
-function stopVoice(){if('speechSynthesis' in window)window.speechSynthesis.cancel()}
-function narrate(s,force=false){
- words=s;stopVoice()
- if(!(force||soundOn)||!s||!('speechSynthesis'in window)||!black.hidden)return
- try{let u=new SpeechSynthesisUtterance(s.replaceAll('«','').replaceAll('»',''));u.lang='ru-RU';let voices=speechSynthesis.getVoices().filter(v=>v.lang.startsWith('ru'))
- if(voices.length)u.voice=voices.find(v=>v.localService)||voices[0]
- u.rate=.88;speechSynthesis.speak(u)}catch{}
-}
-function unlock(){
- if(!soundOn)return
- try{soundCtx??=new (window.AudioContext||window.webkitAudioContext)();soundCtx.resume()}catch{}
-}
-function tone(last=false,foot=false){
- if(!soundOn||!soundCtx||!black.hidden)return
- let context=soundCtx
- ;(foot?[115]:last?[523,659,784,1046]:[587,784]).forEach((hz,j)=>{
- let a=context.currentTime+j*.125,o=context.createOscillator(),v=context.createGain()
- o.frequency.setValueAtTime(hz,a);if(foot)o.frequency.exponentialRampToValueAtTime(54,a+.124)
- v.gain.setValueAtTime(.0001,a);v.gain.exponentialRampToValueAtTime(foot?.048:.027,a+.012);v.gain.exponentialRampToValueAtTime(.0001,a+(foot?.145:.48))
- o.connect(v);v.connect(context.destination);o.start(a);o.stop(a+.52)
- })
-}
 function tool(n,id,label){let el=$(n);el.innerHTML=icon(id);el.title=label;el.setAttribute('aria-label',label)}
-tool('#audio','sound','Выключить звук');tool('#darken','dark','Чёрный экран · B')
-$('#audio').onclick=()=>{soundOn=!soundOn;tool('#audio',soundOn?'sound':'mute',soundOn?'Выключить звук':'Включить звук')
- if(soundOn){unlock();narrate(words||'Мы против буллинга.')}else stopVoice()}
+tool('#darken','dark','Чёрный экран · B')
 function pause(){
  if(!black.hidden){black.hidden=true;trip?.play();$('#bar').inert=false;screenEl.inert=false;stamp=performance.now();$('#darken').focus();return}
- stopVoice();trip?.pause();black.hidden=false;$('#bar').inert=true;screenEl.inert=true;black.focus()
+ trip?.pause();black.hidden=false;$('#bar').inert=true;screenEl.inert=true;black.focus()
 }
 $('#darken').onclick=pause;black.onclick=pause
 function syncFull(){let active=document.fullscreenElement||document.webkitFullscreenElement;tool('#expand',active?'small':'full',active?'Выйти из полноэкранного режима':'На весь экран')}
 $('#expand').onclick=async()=>{try{if(document.fullscreenElement||document.webkitFullscreenElement)await(document.exitFullscreen||document.webkitExitFullscreen).call(document);else await(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen).call(document.documentElement)}catch{$('#expand').hidden=true}}
 if(!document.documentElement.requestFullscreen&&!document.documentElement.webkitRequestFullscreen)$('#expand').hidden=true
 syncFull();document.addEventListener('fullscreenchange',syncFull);document.addEventListener('webkitfullscreenchange',syncFull)
-$('#close').onclick=()=>guide.close();guide.onclose=()=>stopVoice()
-$('#hearGuide').onclick=()=>{let keep=words;narrate([...guide.querySelectorAll('p:not(.tip),h3')].map(e=>e.textContent).join(' '),true);words=keep}
+$('#close').onclick=()=>guide.close()
 document.addEventListener('keydown',e=>{
  if(e.repeat||guide.open)return
  if(e.code==='KeyB'||(!black.hidden&&e.key==='Escape')){e.preventDefault();pause();return}
@@ -478,17 +452,29 @@ document.addEventListener('keydown',e=>{
  if(state==='walk'&&e.key==='ArrowUp')skipWalk()
  if(state==='choice'&&(e.key==='1'||e.key==='2'))document.querySelectorAll('.pick')[+e.key-1]?.click()
 })
+let cursorTimer
+function hideCursor(){
+ clearTimeout(cursorTimer)
+ document.documentElement.classList.remove('aiming')
+}
+document.addEventListener('pointermove',e=>{
+ if(e.pointerType!=='mouse'||!black.hidden)return
+ document.documentElement.classList.add('aiming')
+ clearTimeout(cursorTimer)
+ cursorTimer=setTimeout(hideCursor,850)
+})
+document.addEventListener('pointerdown',hideCursor)
+document.addEventListener('pointerleave',hideCursor)
+window.addEventListener('blur',hideCursor)
 function base(next){
- if(trip)clearTrip();ticket++;state=next;stopVoice();words='';screenEl.className='';screenEl.replaceChildren()
+ if(trip)clearTrip();ticket++;state=next;screenEl.className='';screenEl.replaceChildren()
  screenEl.setAttribute('data-stage',state)
  if(next==='home'){
  left.innerHTML='<button class="tutorial" id="how">'+icon('book')+'Как играть</button>'
  $('#how').onclick=()=>guide.showModal()
  }else{
- left.innerHTML='<button id="leave"></button><div class="progress"><b>'+stories[i].place+'</b></div><button id="repeat"></button>'
+ left.innerHTML='<button id="leave"></button><div class="progress"><b>'+stories[i].place+'</b></div>'
  tool('#leave','home','На главный экран');$('#leave').onclick=()=>{saved=state==='end'?0:i;modeBeforeHome=state;home()}
- tool('#repeat','replay','Послушать ещё раз');$('#repeat').onclick=()=>narrate(words,true)
- if(next==='walk')$('#repeat').hidden=true
  if(next==='end')$('.progress').hidden=true
  }
 }
@@ -502,12 +488,11 @@ function home(){
  screenEl.innerHTML='<div class="shade"></div><section class="intro"><h1>Школа без<br>насилия<svg aria-hidden="true" class="swoop" viewBox="0 0 402 21" preserveAspectRatio="none"><path fill="#ffda61" d="M3 16Q105 -6 277 4Q368 7 400 14Q366 13 323 13Q145 5 7 21Z"/></svg><svg class="love" aria-hidden="true" viewBox="0 0 100 100"><path d="M35 84C28 69 -3 25 15 16Q32 7 43 40C63 7 88 17 81 37Q75 55 35 84Z" stroke="#ffda61" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></h1><p>Мы против буллинга</p>'+primary(resume?'Продолжить':'Начать прогулку')+(resume?'<button class="restart">Начать сначала</button>':'')+'</section>'
  screenEl.append(picture('hall','','bg'),picture('cover','Друзья у входа в школу','heroes'))
  $('.next').onclick=()=>{
- unlock()
  if(!resume)return restartWalk()
  if(modeBeforeHome==='reward'){i=saved;return reward(false)}
  return walkTo(saved)
  }
- if(resume)$('.restart').onclick=()=>{unlock();return restartWalk()}
+ if(resume)$('.restart').onclick=restartWalk
  readyHall(0).catch(()=>{})
 }
 async function walkTo(n){
@@ -517,15 +502,13 @@ async function walkTo(n){
  $('#skip').onclick=skipWalk
  try{await readyHall(i)}catch{if(id===ticket)story();return}
  if(id!==ticket)return
- glview.style.visibility='visible';elapsed=0;stamp=performance.now();stepNo=-1
+ glview.style.visibility='visible';elapsed=0;stamp=performance.now()
  loadImage(stories[i].name)
  if(reduce){arrive();return}
  function loop(now){
  if(id!==ticket)return
  if(black.hidden&&!document.hidden){
  elapsed+=Math.max(0,Math.min(100,now-stamp));let t=clamp(elapsed/(i===4?3450:3050))
- let beat=Math.floor(t*7)
- if(beat!==stepNo&&beat<6){stepNo=beat;tone(false,true)}
  if(t>=1){arrive();return}
  drawHall(i,t)
  }
@@ -538,7 +521,7 @@ function arrive(){
  base('arrive');glview.style.visibility='visible';drawHall(i,1,true)
  const h=stories[i],door=walks[i].door
  screenEl.className='walkui';screenEl.innerHTML='<p class="walktext arrive">'+h.lead+'</p><button id="approach"><span class="primary">'+icon(door?'hand':'steps')+(door?'Войти в класс':'Подойти к ребятам')+'</span></button>'
- $('#approach').onclick=story;narrate(h.lead+' '+(door?'Нажми на дверь.':'Нажми на ребят.'))
+ $('#approach').onclick=story
 }
 window.addEventListener('resize',()=>{if(state==='arrive')drawHall(i,1,true)})
 function wide(name,alt,action,id,cb){
@@ -550,7 +533,6 @@ function wide(name,alt,action,id,cb){
 function story(){
  base('story');let h=stories[i]
  wide(h.name,h.text,'Как помочь?','heart',()=>choose())
- narrate(h.text+' '+h.ask)
 }
 function choose(tried=false){
  base('choice')
@@ -564,7 +546,6 @@ function choose(tried=false){
  card.onclick=()=>{if(!right){choose(true);return}if(!i)consent();else outcome()}
  }
  $('.again').onclick=story
- narrate(tried?h.hint+' Попробуй ещё раз.':h.ask+' Выбери картинку. '+pair[0][1]+'? Или '+pair[1][1].toLowerCase()+'?')
 }
 function split(photo,tag,title,body,act,cb,mainIcon='heart'){
  screenEl.className='activity arrive'
@@ -575,20 +556,17 @@ function consent(){
  base('consent')
  split('friendsB','Сначала спросим','«Можно тебя обнять?»','Аня кивает и говорит: «Да, хочу!»','Обнять Аню',()=>outcome(false))
  const alt=document.createElement('button');alt.className='alt';alt.textContent='А если Аня скажет «нет»?';alt.onclick=()=>outcome(true);$('.activity section').append(alt)
- narrate('Можно тебя обнять? Аня кивает и говорит: «Да, хочу!»')
 }
 function outcome(no=false){
  base('outcome');sitting=no;let h=stories[i],title=no?'«Я посижу с тобой»':i===0?'Аня улыбнулась':h.title
  let reply=no?'Аня не хочет обниматься. Подруга села рядом и выслушала её. Вместе они расскажут учителю о травле.':h.reply
  split(no?'friendsA':h.name+'A','Доброе дело',title,reply,'Получить сердечко',giveHeart,'heart')
  if(i===0){let swap=document.createElement('button');swap.className='alt';swap.textContent=no?'Если Аня хочет обняться':'Если Аня не хочет объятий';swap.onclick=()=>no?consent():outcome(true);$('.activity section').append(swap)}
- tone();narrate(title+'. '+reply)
 }
 function finish(){
  base('end');let message='Если тебя обижают, ты не виноват. Расскажи взрослому. Если он не помог, скажи другому.'
  wide('friends',message,'Сначала','replay',()=>{earned.clear();clearTrip();modeBeforeHome='';saved=0;home()})
  $('.caption p').innerHTML='<strong>Пять добрых дел!</strong>'+message
- tone(true);narrate('Пять добрых дел! Мы против буллинга! '+message)
 }
 home()
 </script>
